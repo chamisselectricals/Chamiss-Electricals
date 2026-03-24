@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chamiss Electricals & Electronics Engineering Works</title>
+<meta name="description" content="Premium motor rewinding, electrical repairs, wiring installations, and electronics servicing. Reliable, affordable solutions for home & industrial customers.">
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- AOS for scroll animation -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+:root{
+--primary:#0A1F44;
+--secondary:#FFD700;
+--accent:#FFFFFF;
+--bg-light:#F8FAFC;
+--glass-bg:rgba(255,255,255,0.1);
+--glass-border:rgba(255,255,255,0.2);
+--shadow:0 25px 45px rgba(0,0,0,0.1);
+--shadow-hover:0 35px 60px rgba(0,0,0,0.15);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;line-height:1.7;scroll-behavior:smooth;background:var(--primary);color:var(--accent);}
+h1,h2,h3{margin-bottom:1rem;}
+h2{color:orange;}
+a{text-decoration:none;color:inherit;}
+
+/* Navbar */
+.navbar{position:fixed;top:0;width:100%;z-index:1000;backdrop-filter:blur(20px);background:rgba(10,31,68,0.95);border-bottom:1px solid var(--glass-border);}
+.nav-container{max-width:1400px;margin:0 auto;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;}
+.logo{display:flex;align-items:center;gap:12px;font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--secondary),#FFA500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-menu{display:flex;list-style:none;gap:2rem;}
+.nav-link{color:var(--accent);font-weight:500;position:relative;}
+.nav-link::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--secondary),#FFA500);transition:width 0.3s;}
+.nav-link:hover::after{width:100%;}
+.nav-toggle{display:none;flex-direction:column;cursor:pointer;gap:4px;}
+.nav-toggle span{width:25px;height:3px;background:var(--secondary);transition:0.3s;}
+
+/* Hero */
+.hero{height:100vh;background:linear-gradient(135deg,var(--primary)0%,#1e3a8a 50%,var(--primary)100%),url('https://upload.wikimedia.org/wikipedia/commons/6/6b/Electric_motor.jpg');background-blend-mode:overlay;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;}
+.hero-content{max-width:900px;padding:0 2rem;z-index:2;}
+.hero h1{font-size:clamp(3rem,6vw,5rem);font-weight:800;background:linear-gradient(135deg,var(--accent),#f0f9ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1.5rem;animation:fadeInUp 1s ease;}
+.hero p{font-size:1.3rem;color:rgba(255,255,255,0.9);margin-bottom:2.5rem;animation:fadeInUp 1s ease 0.2s both;}
+.btn{padding:1rem 2.5rem;border:none;border-radius:50px;font-weight:600;display:inline-flex;align-items:center;gap:0.5rem;transition:all 0.4s;position:relative;overflow:hidden;}
+.btn-primary{background:linear-gradient(135deg,var(--secondary),#FFA500);color:var(--primary);box-shadow:var(--shadow);}
+.btn-secondary{background:transparent;color:var(--accent);border:2px solid var(--glass-border);backdrop-filter:blur(10px);}
+.btn:hover{transform:translateY(-5px) scale(1.05);box-shadow:var(--shadow-hover);}
+.btn-primary:hover{box-shadow:0 20px 40px rgba(255,215,0,0.4);}
+
+/* Sections */
+.section{padding:8rem 5%;max-width:1400px;margin:0 auto;}
+.section-title{font-size:clamp(2.5rem,4vw,3.5rem);text-align:center;margin-bottom:4rem;background:linear-gradient(135deg,var(--primary),#1e40af);-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;}
+.section-title::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:80px;height:4px;background:linear-gradient(90deg,var(--secondary),#FFA500);border-radius:2px;}
+
+/* Services Grid */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;}
+.service-card{background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:24px;padding:2rem;cursor:pointer;transition:all 0.4s;}
+.service-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-hover);}
+.service-card h3{color:orange;}
+.service-card img{width:100%;border-radius:15px;margin-bottom:10px;}
+.service-details{display:none;text-align:left;margin-top:10px;color:#fff;}
+
+/* Contact */
+.contact-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.contact-content input, .contact-content textarea{width:100%;padding:1rem 1.5rem;border-radius:12px;border:2px solid var(--glass-border);background:var(--glass-bg);backdrop-filter:blur(10px);color:#fff;margin-bottom:1rem;font-family:inherit;}
+.contact-content input::placeholder, .contact-content textarea::placeholder{color:rgba(255,255,255,0.7);}
+.contact-content button{padding:1rem 2rem;background:orange;border:none;border-radius:20px;cursor:pointer;color:#0A1F44;font-weight:600;}
+
+/* WhatsApp */
+.whatsapp-float{position:fixed;width:60px;height:60px;bottom:40px;right:40px;background:#25D366;color:white;border-radius:50px;text-align:center;font-size:30px;box-shadow:var(--shadow-hover);z-index:1000;display:flex;align-items:center;justify-content:center;transition:all 0.3s;}
+.whatsapp-float:hover{transform:scale(1.1);box-shadow:0 10px 30px rgba(37,211,102,0.4);}
+
+/* Animations */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:768px){.contact-content{grid-template-columns:1fr;}}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content" data-aos="fade-up">
+<h1>Chamiss Electricals & Electronics</h1>
+<p>Expert Motor Rewinding, Electrical Services & Appliance Repair</p>
+<a href="#services" class="btn btn-primary">Our Services</a>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+<h2 class="section-title" data-aos="fade-up">Our Services</h2>
+
+<div class="services-grid">
+<!-- Motor Rewinding -->
+<div class="service-card" onclick="toggleDetails(this)">
+<h3>Motor Rewinding</h3>
+<div class="service-details">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Electric_motor.jpg" alt="Motor">
+<p><b>Bore Motor, Monoblock, Open Well, Submersible Motors</b></p>
+<p>We do full rewinding, starter boxes, automatic starters, and onsite repairs.</p>
+</div>
+</div>
+
+<!-- Fans -->
+<div class="service-card" onclick="toggleDetails(this)">
+<h3>Fan Rewinding</h3>
+<div class="service-details">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Electric_fan.jpg" alt="Fans">
+<p><b>Ceiling Fans, Table Fans</b></p>
+<p>Rewinding, repairs, installation, and maintenance of all fan types.</p>
+</div>
+</div>
+
+<!-- Cooler Services -->
+<div class="service-card" onclick="toggleDetails(this)">
+<h3>Cooler Services</h3>
+<div class="service-details">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Air_cooler.jpg" alt="Cooler">
+<p>We install and repair cooler motors, change pads, swing motors, honeycomb, and make broken coolers fully functional.</p>
+</div>
+</div>
+
+<!-- Electrical Appliances -->
+<div class="service-card" onclick="toggleDetails(this)">
+<h3>Electrical Appliances</h3>
+<div class="service-details">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Mixer_grinder.jpg" alt="Mixer">
+<p><b>Mixer Grinder, Cooker, Rice Cooker, Pressure Cooker, Induction Stove</b></p>
+<p>Repair, rewinding, and installation at your home.</p>
+</div>
+</div>
+
+<!-- Water Pumps -->
+<div class="service-card" onclick="toggleDetails(this)">
+<h3>Water Pumps</h3>
+<div class="service-details">
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Water_pump.jpg" alt="Pump">
+<p><b>Bore, Monoblock, Submersible Motors</b></p>
+<p>Repair, starter box preparation, installation, and rewinding services.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact">
+<h2 class="section-title">Contact Us</h2>
+<div class="contact-content">
+<div>
+<p>📞 8074075977</p>
+<p>📍 Choutapally Village, Mattampally Mandal, Suryapet, Telangana, 508204</p>
+</div>
+<div>
+<input type="text" id="name" placeholder="Your Name">
+<input type="text" id="phone" placeholder="Phone">
+<textarea id="msg" placeholder="Message"></textarea>
+<button onclick="sendSMS()">Send SMS</button>
+</div>
+</div>
+</section>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/918074075977" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+function toggleDetails(card){
+let details = card.querySelector('.service-details');
+details.style.display = details.style.display === 'block' ? 'none' : 'block';
+}
+
+// SMS sending
+function sendSMS(){
+let n=document.getElementById('name').value;
+let p=document.getElementById('phone').value;
+let m=document.getElementById('msg').value;
+if(!n||!p||!m){alert("Please fill all fields.");return;}
+window.location.href = `sms:8074075977?body=Name:${n}%0APhone:${p}%0AMessage:${m}`;
+}
+</script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:1000,once:true});
+</script>
+</body>
+</html>
